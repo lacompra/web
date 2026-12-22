@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lacompra — Herramientas que rinden, elegidas antes de que compres</title>
+<meta name="description" content="Guías cortas y herramientas elegidas para comprar bien en Argentina: taladros, amoladoras, sierras, compresores y más.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" type="image/svg+xml" href="assets/marca/lacompra_favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/marca/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+<meta property="og:title" content="lacompra">
+<meta property="og:description" content="Herramientas que rinden, elegidas antes de que compres.">
+<meta property="og:image" content="https://lacompra.com.ar/assets/marca/icono-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <div class="cab-fila contenedor">
+    <a href="./" class="logo" aria-label="lacompra, inicio"><img src="assets/marca/lacompra_sobre_negro.svg" alt="lacompra" width="150" height="45"></a>
+    <form class="buscador" role="search" id="buscador">
+      <label for="q" class="oculto">Buscar herramientas</label>
+      <input id="q" name="q" type="search" placeholder="Buscá taladros, amoladoras, láser…" autocomplete="off">
+      <button type="submit" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+  </div>
+  <nav class="cab-nav contenedor" aria-label="Secciones">
+    <a href="#categorias">Categorías</a>
+    <a href="#elegidos">Elegidos</a>
+    <a href="#guias">Guías rápidas</a>
+    <a href="#como">Cómo funciona</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <!-- Carrusel -->
+  <section class="carrusel" aria-roledescription="carrusel" aria-label="Destacados">
+    <div class="pistas" id="pistas">
+      <article class="slide s1">
+        <div class="contenedor slide-in">
+          <div class="slide-txt">
+            <span class="etiqueta">Herramientas</span>
+            <h1>Lo que rinde,<br>elegido antes<br>de que compres.</h1>
+            <p>Te ahorramos horas de comparar. Mirás, elegís y comprás en Mercado Libre.</p>
+            <a class="btn" href="#elegidos">Ver los elegidos</a>
+          </div>
+          <div class="slide-ilus" data-ilus="taladro"></div>
+        </div>
+      </article>
+      <article class="slide s2">
+        <div class="contenedor slide-in">
+          <div class="slide-txt">
+            <span class="etiqueta">Guía rápida</span>
+            <h2>¿Común o percutor?<br>Lo resolvés en 20 segundos.</h2>
+            <p>Tres puntos y listo. Sin vueltas técnicas.</p>
+            <a class="btn btn-claro" href="#guias">Leer la guía</a>
+          </div>
+          <div class="slide-ilus" data-ilus="atornillador"></div>
+        </div>
+      </article>
+      <article class="slide s3">
+        <div class="contenedor slide-in">
+          <div class="slide-txt">
+            <span class="etiqueta">Para arrancar</span>
+            <h2>La caja que toda<br>casa necesita.</h2>
+            <p>Lo básico para los arreglos de todos los días.</p>
+            <a class="btn" href="#" data-cat="kits">Ver kits</a>
+          </div>
+          <div class="slide-ilus" data-ilus="caja"></div>
+        </div>
+      </article>
+    </div>
+    <button class="car-flecha izq" aria-label="Anterior" data-dir="-1">‹</button>
+    <button class="car-flecha der" aria-label="Siguiente" data-dir="1">›</button>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="contenedor beneficios" aria-label="Por qué lacompra">
+    <div class="benef"><span class="b-ico">1</span><div><b>Elegimos por vos</b><small>Solo lo que vale la pena mirar</small></div></div>
+    <div class="benef"><span class="b-ico">2</span><div><b>Comprás en Mercado Libre</b><small>Con su envío y su protección</small></div></div>
+    <div class="benef"><span class="b-ico">3</span><div><b>Sin humo</b><small>Nada de precios ni opiniones inventadas</small></div></div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="contenedor bloque" id="categorias">
+    <div class="bloque-tit"><h2>Categorías</h2></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <!-- Productos -->
+  <section class="contenedor bloque" id="elegidos">
+    <div class="bloque-tit">
+      <h2 id="tit-elegidos">Elegidos para la casa y el taller</h2>
+      <button class="limpiar" id="limpiar" hidden>Ver todo</button>
+    </div>
+    <div class="grilla" id="grilla"></div>
+    <div class="vacio" id="vacio" hidden></div>
+  </section>
+
+  <!-- Guías -->
+  <section class="guias-fondo" id="guias">
+    <div class="contenedor bloque">
+      <div class="bloque-tit"><h2>Guías rápidas</h2><span class="sub">Para no comprar de más ni de menos</span></div>
+      <div class="guias" id="guias-lista"></div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="contenedor bloque" id="como">
+    <div class="bloque-tit"><h2>Cómo funciona</h2></div>
+    <ol class="pasos">
+      <li><span>01</span><b>Elegís acá</b><p>Cada tarjeta dice para qué sirve y qué mirar.</p></li>
+      <li><span>02</span><b>Comparás allá</b><p>Te llevamos a Mercado Libre con la búsqueda hecha.</p></li>
+      <li><span>03</span><b>Comprás seguro</b><p>Pagás y te llega por Mercado Libre, como siempre.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-in">
+    <img src="assets/marca/lacompra_sobre_negro.svg" alt="lacompra" width="130" height="39">
+    <p class="aviso">lacompra no vende productos: te recomienda y te lleva a Mercado Libre. Algunos enlaces pueden ser de afiliado: si comprás, podemos recibir una comisión, y a vos no te cuesta más. Precios, stock y envíos los define cada vendedor en Mercado Libre.</p>
+    <p class="aviso">Las marcas nombradas pertenecen a sus dueños. lacompra no está asociada a Mercado Libre ni a esas marcas.</p>
+    <p class="copy">© <span id="anio"></span> lacompra · Argentina</p>
+  </div>
+</footer>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/ilustraciones.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Catálogo de lacompra.
+   Sin precios ni puntajes inventados: cada tarjeta lleva a la búsqueda real en Mercado Libre.
+   Cuando esté la conexión con Mercado Libre, este archivo lo arma un programa con datos reales. */
+window.LC = {
+  categorias: [
+    { id: 'taladros',      nombre: 'Taladros',       ilus: 'taladro' },
+    { id: 'atornilladores',nombre: 'Atornilladores', ilus: 'atornillador' },
+    { id: 'amoladoras',    nombre: 'Amoladoras',     ilus: 'amoladora' },
+    { id: 'sierras',       nombre: 'Sierras',        ilus: 'sierra' },
+    { id: 'medicion',      nombre: 'Medición',       ilus: 'laser' },
+    { id: 'compresores',   nombre: 'Compresores',    ilus: 'compresor' },
+    { id: 'hidrolavadoras',nombre: 'Hidrolavadoras', ilus: 'hidro' },
+    { id: 'kits',          nombre: 'Kits y cajas',   ilus: 'caja' }
+  ],
+  productos: [
+    { cat: 'taladros', ilus: 'taladro', titulo: 'Taladro percutor 13 mm',
+      tip: 'Para hormigón y ladrillo. Mirá que tenga percusión y velocidad variable.',
+      busqueda: 'taladro percutor 13mm', marcas: ['Bosch', 'Black+Decker', 'Dewalt'] },
+    { cat: 'taladros', ilus: 'taladro', titulo: 'Taladro inalámbrico con batería',
+      tip: 'Sin cable para moverte. Fijate si trae batería y cargador o se venden aparte.',
+      busqueda: 'taladro inalambrico bateria', marcas: ['Makita', 'Dewalt', 'Bosch'] },
+    { cat: 'atornilladores', ilus: 'atornillador', titulo: 'Atornillador de impacto',
+      tip: 'Para tornillos largos y madera dura. No reemplaza al taladro en pared.',
+      busqueda: 'atornillador de impacto', marcas: ['Makita', 'Dewalt', 'Gamma'] },
+    { cat: 'atornilladores', ilus: 'atornillador', titulo: 'Atornillador 12 V para la casa',
+      tip: 'Liviano, para muebles y arreglos chicos. Ideal como primera herramienta.',
+      busqueda: 'atornillador 12v', marcas: ['Bosch', 'Black+Decker', 'Lusqtoff'] },
+    { cat: 'amoladoras', ilus: 'amoladora', titulo: 'Amoladora angular 115 mm',
+      tip: 'La medida más usada en casa. Usá siempre la protección y el disco correcto.',
+      busqueda: 'amoladora angular 115mm', marcas: ['Bosch', 'Makita', 'Dewalt'] },
+    { cat: 'sierras', ilus: 'sierra', titulo: 'Sierra circular 185 mm',
+      tip: 'Cortes rectos en madera. Mirá la profundidad de corte que necesitás.',
+      busqueda: 'sierra circular 185mm', marcas: ['Makita', 'Bosch', 'Dewalt'] },
+    { cat: 'sierras', ilus: 'sierra', titulo: 'Caladora',
+      tip: 'Para curvas y cortes chicos. Con velocidad variable rinde en más materiales.',
+      busqueda: 'sierra caladora', marcas: ['Bosch', 'Black+Decker', 'Gamma'] },
+    { cat: 'medicion', ilus: 'laser', titulo: 'Nivel láser de líneas',
+      tip: 'Para colgar cuadros, estantes y cerámicos derechos. Autonivelante, mejor.',
+      busqueda: 'nivel laser lineas', marcas: ['Bosch', 'Stanley', 'Dewalt'] },
+    { cat: 'medicion', ilus: 'laser', titulo: 'Medidor de distancia láser',
+      tip: 'Mide un ambiente en segundos. Fijate el alcance máximo en metros.',
+      busqueda: 'medidor distancia laser', marcas: ['Bosch', 'Stanley'] },
+    { cat: 'compresores', ilus: 'compresor', titulo: 'Compresor de aire 50 litros',
+      tip: 'Para inflar, pintar y herramientas neumáticas. Más litros, más autonomía.',
+      busqueda: 'compresor de aire 50 litros', marcas: ['Gamma', 'Lusqtoff', 'Einhell'] },
+    { cat: 'hidrolavadoras', ilus: 'hidro', titulo: 'Hidrolavadora',
+      tip: 'Veredas, autos y patios. Mirá la presión (bar) y si trae accesorios.',
+      busqueda: 'hidrolavadora', marcas: ['Karcher', 'Gamma', 'Black+Decker'] },
+    { cat: 'kits', ilus: 'caja', titulo: 'Juego de herramientas con caja',
+      tip: 'Llaves, puntas y destornilladores en un solo lugar. Contá las piezas útiles, no el total.',
+      busqueda: 'juego de herramientas con caja', marcas: ['Stanley', 'Bremen', 'Crossmaster'] }
+  ],
+  guias: [
+    { titulo: '¿Taladro común o percutor?', ilus: 'taladro',
+      puntos: ['Madera y metal: alcanza con uno común.',
+               'Ladrillo y hormigón: necesitás percutor.',
+               'Mucho hormigón (o romper): rotomartillo.'] },
+    { titulo: '¿Con cable o con batería?', ilus: 'atornillador',
+      puntos: ['Con cable: más barato y no se queda sin carga.',
+               'Con batería: te movés libre, ideal para techos y afuera.',
+               'Si ya tenés una batería de una marca, seguí con esa marca.'] },
+    { titulo: 'Antes de comprar, mirá esto', ilus: 'caja',
+      puntos: ['Que diga qué incluye (batería, cargador, maletín).',
+               'Garantía oficial en Argentina.',
+               'Opiniones de compradores, no solo las estrellas.'] }
+  ]
+};
