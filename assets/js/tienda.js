@@ -18,7 +18,8 @@
     ['Compresor de aire 50 L 2 HP', 'Compresores', 289999, 320000, 'Marca G', 'pro', { Potencia: '2 HP', Alimentación: 'Cable', Peso: '38 kg', Incluye: 'Manguera' }],
     ['Compresor de aire 25 L 2 HP', 'Compresores', 189999, 0, 'Marca H', 'casa', { Potencia: '2 HP', Alimentación: 'Cable', Peso: '24 kg', Incluye: 'Kit de inflado' }],
     ['Hidrolavadora 1600 W 130 bar', 'Hidrolavadoras', 174999, 199999, 'Marca H', 'casa', { Potencia: '1600 W', Alimentación: 'Cable', Peso: '6,5 kg', Incluye: 'Lanza y espuma' }],
-    ['Juego de herramientas 108 piezas con caja', 'Kits', 79999, 95000, 'Marca F', 'casa', { Potencia: '—', Alimentación: '—', Peso: '4,2 kg', Incluye: 'Caja con 108 piezas' }]
+    ['Juego de herramientas 108 piezas con caja', 'Kits', 79999, 95000, 'Marca F', 'casa', { Potencia: '—', Alimentación: '—', Peso: '4,2 kg', Incluye: 'Caja con 108 piezas' }],
+    ['Pistola de calor 2000 W', 'Kits', 39999, 46000, 'Marca D', 'casa', { Potencia: '2000 W', Alimentación: 'Cable', Peso: '0,7 kg', Incluye: '4 boquillas' }]
   ].map(function (x, i) { return { id: i, titulo: x[0], cat: x[1], precio: x[2], antes: x[3], marca: x[4], uso: x[5], spec: x[6] }; });
 
   // Elegidas de taladros: motivo editorial (de ejemplo)
