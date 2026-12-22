@@ -1,29 +1,77 @@
 (function () {
   // PRODUCTOS DE EJEMPLO (no reales). Se reemplazan por los de la API oficial cuando esté la llave.
-  var CATS = ['Taladros', 'Atornilladores', 'Amoladoras', 'Sierras', 'Medición', 'Compresores', 'Hidrolavadoras', 'Kits'];
-  // [titulo, cat, precio, antes, marca, uso (casa|pro), especificaciones]
+  // DEPARTAMENTOS > SUBCATEGORÍAS (herramientas, jardín, construcción y ferretería)
+  var DEPTOS = [
+    ['Eléctricas', 'Herramientas eléctricas', 'rayo', ['Taladros', 'Rotomartillos', 'Atornilladores', 'Amoladoras', 'Sierras', 'Lijadoras', 'Rebajadoras', 'Pistolas de calor', 'Multiherramientas']],
+    ['Manuales', 'Herramientas manuales', 'llave', ['Juegos y kits', 'Llaves', 'Destornilladores', 'Pinzas y alicates', 'Martillos', 'Serruchos', 'Cutters y trinchetas']],
+    ['Jardín', 'Jardín y exterior', 'hoja', ['Cortadoras de césped', 'Bordeadoras', 'Motosierras', 'Sopladoras', 'Cortacercos', 'Tijeras de podar', 'Riego y mangueras', 'Fumigadoras']],
+    ['Construcción', 'Construcción', 'ladrillo', ['Hormigoneras', 'Carretillas', 'Cortadoras de cerámica', 'Palas y picos', 'Fratachos y cucharas', 'Andamios']],
+    ['Medición', 'Medición', 'regla', ['Láser y medidores', 'Niveles', 'Cintas métricas', 'Multímetros', 'Detectores']],
+    ['Aire y limpieza', 'Aire y limpieza', 'viento', ['Compresores', 'Hidrolavadoras', 'Aspiradoras', 'Herramientas neumáticas']],
+    ['Soldadura', 'Soldadura', 'llama', ['Soldadoras', 'Caretas', 'Electrodos y alambre', 'Sopletes']],
+    ['Energía', 'Energía y luz', 'enchufe', ['Generadores', 'Reflectores', 'Alargues y zapatillas', 'Estabilizadores']],
+    ['Ferretería', 'Ferretería', 'tuerca', ['Tornillos y tarugos', 'Cerraduras y candados', 'Bisagras y herrajes', 'Adhesivos y selladores', 'Cadenas y sogas']],
+    ['Pintura', 'Pintura', 'rodillo', ['Pistolas de pintar', 'Rodillos y pinceles', 'Lijas', 'Cintas de enmascarar']],
+    ['Seguridad', 'Seguridad en obra', 'escudo', ['Guantes', 'Anteojos', 'Protectores auditivos', 'Cascos', 'Calzado de seguridad']],
+    ['Guardado', 'Escaleras y guardado', 'caja', ['Escaleras', 'Cajas de herramientas', 'Bancos de trabajo', 'Organizadores']],
+    ['Accesorios', 'Accesorios', 'disco', ['Mechas', 'Discos', 'Hojas de sierra', 'Puntas', 'Baterías y cargadores']]
+  ];
+  var SUB2DEP = {};
+  DEPTOS.forEach(function (d) { d[3].forEach(function (s) { SUB2DEP[s] = d[0]; }); });
+  // [titulo, subcategoría, precio, antes, marca, uso (casa|pro), especificaciones]
+  var sp = function (a, b, c, d) { return { Potencia: a, Alimentación: b, Peso: c, Incluye: d }; };
   var P = [
-    ['Taladro percutor 13 mm 650 W', 'Taladros', 89999, 112000, 'Marca A', 'casa', { Potencia: '650 W', Alimentación: 'Cable', Peso: '1,8 kg', Incluye: 'Mango y tope' }],
-    ['Taladro inalámbrico 18 V con 2 baterías', 'Taladros', 154999, 0, 'Marca B', 'pro', { Potencia: '18 V', Alimentación: '2 baterías', Peso: '1,6 kg', Incluye: 'Cargador y maletín' }],
-    ['Taladro percutor 13 mm 850 W con maletín', 'Taladros', 109999, 129999, 'Marca C', 'pro', { Potencia: '850 W', Alimentación: 'Cable', Peso: '2,1 kg', Incluye: 'Maletín y mechas' }],
-    ['Atornillador de impacto 18 V', 'Atornilladores', 119500, 139000, 'Marca C', 'pro', { Potencia: '18 V', Alimentación: 'Batería', Peso: '1,3 kg', Incluye: 'Cargador' }],
-    ['Atornillador 12 V con maletín', 'Atornilladores', 64999, 0, 'Marca A', 'casa', { Potencia: '12 V', Alimentación: 'Batería', Peso: '0,9 kg', Incluye: 'Puntas y maletín' }],
-    ['Amoladora angular 115 mm 850 W', 'Amoladoras', 58999, 72000, 'Marca D', 'casa', { Potencia: '850 W', Alimentación: 'Cable', Peso: '1,9 kg', Incluye: 'Mango y llave' }],
-    ['Amoladora angular 180 mm 2000 W', 'Amoladoras', 129999, 0, 'Marca B', 'pro', { Potencia: '2000 W', Alimentación: 'Cable', Peso: '4,4 kg', Incluye: 'Protector y llave' }],
-    ['Sierra circular 185 mm 1400 W', 'Sierras', 142000, 165000, 'Marca C', 'pro', { Potencia: '1400 W', Alimentación: 'Cable', Peso: '4,0 kg', Incluye: 'Disco y guía' }],
-    ['Caladora 650 W velocidad variable', 'Sierras', 69999, 0, 'Marca E', 'casa', { Potencia: '650 W', Alimentación: 'Cable', Peso: '2,0 kg', Incluye: '2 hojas' }],
-    ['Nivel láser de líneas autonivelante', 'Medición', 98999, 119999, 'Marca A', 'pro', { Potencia: '—', Alimentación: 'Pilas', Peso: '0,5 kg', Incluye: 'Soporte' }],
-    ['Medidor de distancia láser 40 m', 'Medición', 45999, 0, 'Marca F', 'casa', { Potencia: '—', Alimentación: 'Pilas', Peso: '0,1 kg', Incluye: 'Funda' }],
-    ['Compresor de aire 50 L 2 HP', 'Compresores', 289999, 320000, 'Marca G', 'pro', { Potencia: '2 HP', Alimentación: 'Cable', Peso: '38 kg', Incluye: 'Manguera' }],
-    ['Compresor de aire 25 L 2 HP', 'Compresores', 189999, 0, 'Marca H', 'casa', { Potencia: '2 HP', Alimentación: 'Cable', Peso: '24 kg', Incluye: 'Kit de inflado' }],
-    ['Hidrolavadora 1600 W 130 bar', 'Hidrolavadoras', 174999, 199999, 'Marca H', 'casa', { Potencia: '1600 W', Alimentación: 'Cable', Peso: '6,5 kg', Incluye: 'Lanza y espuma' }],
-    ['Juego de herramientas 108 piezas con caja', 'Kits', 79999, 95000, 'Marca F', 'casa', { Potencia: '—', Alimentación: '—', Peso: '4,2 kg', Incluye: 'Caja con 108 piezas' }],
-    ['Pistola de calor 2000 W', 'Kits', 39999, 46000, 'Marca D', 'casa', { Potencia: '2000 W', Alimentación: 'Cable', Peso: '0,7 kg', Incluye: '4 boquillas' }],
-    ['Amoladora inalámbrica 18 V 115 mm', 'Amoladoras', 99999, 118000, 'Marca B', 'pro', { Potencia: '18 V', Alimentación: 'Batería', Peso: '1,7 kg', Incluye: 'Batería y cargador' }],
-    ['Sierra sable 900 W', 'Sierras', 84999, 0, 'Marca E', 'pro', { Potencia: '900 W', Alimentación: 'Cable', Peso: '3,1 kg', Incluye: '2 hojas' }],
-    ['Atornillador recargable 3,6 V', 'Atornilladores', 29999, 36000, 'Marca F', 'casa', { Potencia: '3,6 V', Alimentación: 'Batería', Peso: '0,4 kg', Incluye: 'Puntas' }],
-    ['Hidrolavadora 1400 W 110 bar', 'Hidrolavadoras', 119999, 0, 'Marca G', 'casa', { Potencia: '1400 W', Alimentación: 'Cable', Peso: '5,2 kg', Incluye: 'Lanza' }]
-  ].map(function (x, i) { return { id: i, titulo: x[0], cat: x[1], precio: x[2], antes: x[3], marca: x[4], uso: x[5], spec: x[6] }; });
+    ['Taladro percutor 13 mm 650 W', 'Taladros', 89999, 112000, 'Marca A', 'casa', sp('650 W', 'Cable', '1,8 kg', 'Mango y tope')],
+    ['Taladro inalámbrico 18 V con 2 baterías', 'Taladros', 154999, 0, 'Marca B', 'pro', sp('18 V', '2 baterías', '1,6 kg', 'Cargador y maletín')],
+    ['Taladro percutor 13 mm 850 W con maletín', 'Taladros', 109999, 129999, 'Marca C', 'pro', sp('850 W', 'Cable', '2,1 kg', 'Maletín y mechas')],
+    ['Atornillador de impacto 18 V', 'Atornilladores', 119500, 139000, 'Marca C', 'pro', sp('18 V', 'Batería', '1,3 kg', 'Cargador')],
+    ['Atornillador 12 V con maletín', 'Atornilladores', 64999, 0, 'Marca A', 'casa', sp('12 V', 'Batería', '0,9 kg', 'Puntas y maletín')],
+    ['Amoladora angular 115 mm 850 W', 'Amoladoras', 58999, 72000, 'Marca D', 'casa', sp('850 W', 'Cable', '1,9 kg', 'Mango y llave')],
+    ['Amoladora angular 180 mm 2000 W', 'Amoladoras', 129999, 0, 'Marca B', 'pro', sp('2000 W', 'Cable', '4,4 kg', 'Protector y llave')],
+    ['Sierra circular 185 mm 1400 W', 'Sierras', 142000, 165000, 'Marca C', 'pro', sp('1400 W', 'Cable', '4,0 kg', 'Disco y guía')],
+    ['Caladora 650 W velocidad variable', 'Sierras', 69999, 0, 'Marca E', 'casa', sp('650 W', 'Cable', '2,0 kg', '2 hojas')],
+    ['Nivel láser de líneas autonivelante', 'Láser y medidores', 98999, 119999, 'Marca A', 'pro', sp('—', 'Pilas', '0,5 kg', 'Soporte')],
+    ['Medidor de distancia láser 40 m', 'Láser y medidores', 45999, 0, 'Marca F', 'casa', sp('—', 'Pilas', '0,1 kg', 'Funda')],
+    ['Compresor de aire 50 L 2 HP', 'Compresores', 289999, 320000, 'Marca G', 'pro', sp('2 HP', 'Cable', '38 kg', 'Manguera')],
+    ['Compresor de aire 25 L 2 HP', 'Compresores', 189999, 0, 'Marca H', 'casa', sp('2 HP', 'Cable', '24 kg', 'Kit de inflado')],
+    ['Hidrolavadora 1600 W 130 bar', 'Hidrolavadoras', 174999, 199999, 'Marca H', 'casa', sp('1600 W', 'Cable', '6,5 kg', 'Lanza y espuma')],
+    ['Juego de herramientas 108 piezas con caja', 'Juegos y kits', 79999, 95000, 'Marca F', 'casa', sp('—', '—', '4,2 kg', 'Caja con 108 piezas')],
+    ['Pistola de calor 2000 W', 'Pistolas de calor', 39999, 46000, 'Marca D', 'casa', sp('2000 W', 'Cable', '0,7 kg', '4 boquillas')],
+    ['Amoladora inalámbrica 18 V 115 mm', 'Amoladoras', 99999, 118000, 'Marca B', 'pro', sp('18 V', 'Batería', '1,7 kg', 'Batería y cargador')],
+    ['Sierra sable 900 W', 'Sierras', 84999, 0, 'Marca E', 'pro', sp('900 W', 'Cable', '3,1 kg', '2 hojas')],
+    ['Atornillador recargable 3,6 V', 'Atornilladores', 29999, 36000, 'Marca F', 'casa', sp('3,6 V', 'Batería', '0,4 kg', 'Puntas')],
+    ['Hidrolavadora 1400 W 110 bar', 'Hidrolavadoras', 119999, 0, 'Marca G', 'casa', sp('1400 W', 'Cable', '5,2 kg', 'Lanza')],
+    ['Cortadora de césped eléctrica 1600 W 38 cm', 'Cortadoras de césped', 189999, 219999, 'Marca J', 'casa', sp('1600 W', 'Cable', '11 kg', 'Recolector 40 L')],
+    ['Cortadora de césped a nafta 4 tiempos 46 cm', 'Cortadoras de césped', 429999, 0, 'Marca K', 'pro', sp('139 cc', 'Nafta', '28 kg', 'Recolector 60 L')],
+    ['Bordeadora eléctrica 1000 W', 'Bordeadoras', 84999, 99999, 'Marca J', 'casa', sp('1000 W', 'Cable', '4,5 kg', 'Tanza y arnés')],
+    ['Motosierra a nafta 45 cc espada 18"', 'Motosierras', 219999, 0, 'Marca K', 'pro', sp('45 cc', 'Nafta', '5,8 kg', 'Cadena y protector')],
+    ['Sopladora y aspiradora de hojas 2600 W', 'Sopladoras', 69999, 82000, 'Marca J', 'casa', sp('2600 W', 'Cable', '3,2 kg', 'Bolsa recolectora')],
+    ['Tijera de podar con traba', 'Tijeras de podar', 14999, 0, 'Marca F', 'casa', sp('—', '—', '0,3 kg', 'Funda')],
+    ['Hormigonera 130 L 550 W', 'Hormigoneras', 459999, 499999, 'Marca L', 'pro', sp('550 W', 'Cable', '58 kg', 'Ruedas')],
+    ['Carretilla reforzada 90 L', 'Carretillas', 74999, 0, 'Marca L', 'pro', sp('—', '—', '14 kg', 'Rueda inflable')],
+    ['Cortadora de cerámica manual 60 cm', 'Cortadoras de cerámica', 69999, 79999, 'Marca E', 'casa', sp('—', '—', '7 kg', 'Rueda de corte')],
+    ['Multímetro digital', 'Multímetros', 24999, 0, 'Marca F', 'casa', sp('—', 'Batería 9 V', '0,3 kg', 'Puntas de prueba')],
+    ['Cinta métrica 8 m', 'Cintas métricas', 9999, 12500, 'Marca A', 'casa', sp('—', '—', '0,3 kg', 'Traba y clip')],
+    ['Aspiradora de polvo y agua 20 L 1400 W', 'Aspiradoras', 99999, 0, 'Marca H', 'casa', sp('1400 W', 'Cable', '6 kg', 'Manguera y picos')],
+    ['Soldadora inverter 200 A', 'Soldadoras', 159999, 189999, 'Marca M', 'pro', sp('200 A', 'Cable', '4 kg', 'Pinza y masa')],
+    ['Careta fotosensible para soldar', 'Caretas', 34999, 0, 'Marca M', 'casa', sp('—', 'Solar', '0,5 kg', 'Vincha regulable')],
+    ['Generador a nafta 2500 W', 'Generadores', 549999, 599999, 'Marca K', 'pro', sp('2500 W', 'Nafta', '40 kg', 'Salida 220 V y 12 V')],
+    ['Reflector LED 100 W', 'Reflectores', 19999, 0, 'Marca N', 'casa', sp('100 W', 'Cable', '1 kg', 'Soporte')],
+    ['Candado de bronce 50 mm', 'Cerraduras y candados', 12999, 15000, 'Marca N', 'casa', sp('—', '—', '0,4 kg', '3 llaves')],
+    ['Caja de tarugos y tornillos 400 piezas', 'Tornillos y tarugos', 15999, 0, 'Marca F', 'casa', sp('—', '—', '1 kg', 'Caja organizadora')],
+    ['Pistola de pintar eléctrica 600 W', 'Pistolas de pintar', 54999, 64999, 'Marca D', 'casa', sp('600 W', 'Cable', '1,6 kg', 'Vaso 800 ml')],
+    ['Kit rodillo y bandeja para pintar', 'Rodillos y pinceles', 11999, 0, 'Marca N', 'casa', sp('—', '—', '0,6 kg', 'Rodillo, bandeja y pincel')],
+    ['Guantes de trabajo con nitrilo x 12 pares', 'Guantes', 14999, 17999, 'Marca N', 'pro', sp('—', '—', '0,8 kg', '12 pares')],
+    ['Anteojos de seguridad antiempañantes', 'Anteojos', 5999, 0, 'Marca N', 'casa', sp('—', '—', '0,05 kg', 'Estuche')],
+    ['Escalera de aluminio 6 escalones', 'Escaleras', 99999, 114999, 'Marca L', 'casa', sp('—', '—', '6 kg', 'Bandeja')],
+    ['Caja de herramientas plástica 19"', 'Cajas de herramientas', 21999, 0, 'Marca F', 'casa', sp('—', '—', '1,5 kg', 'Bandeja interna')],
+    ['Juego de mechas 20 piezas', 'Mechas', 17999, 21999, 'Marca A', 'casa', sp('—', '—', '0,5 kg', 'Estuche')],
+    ['Discos de corte 115 mm x 10', 'Discos', 9999, 0, 'Marca D', 'pro', sp('—', '—', '0,4 kg', '10 discos')],
+    ['Rotomartillo SDS plus 800 W', 'Rotomartillos', 149999, 174999, 'Marca C', 'pro', sp('800 W', 'Cable', '3 kg', 'Maletín y mechas')],
+    ['Lijadora orbital 300 W', 'Lijadoras', 54999, 0, 'Marca E', 'casa', sp('300 W', 'Cable', '1,4 kg', 'Lijas')],
+    ['Juego de llaves combinadas 12 piezas', 'Llaves', 29999, 34999, 'Marca A', 'pro', sp('—', '—', '1,2 kg', 'Estuche')],
+    ['Set de destornilladores 6 piezas', 'Destornilladores', 12999, 0, 'Marca F', 'casa', sp('—', '—', '0,5 kg', 'Planos y Phillips')]
+  ].map(function (x, i) { return { id: i, titulo: x[0], cat: x[1], dep: SUB2DEP[x[1]], precio: x[2], antes: x[3], marca: x[4], uso: x[5], spec: x[6] }; });
 
   var ELEGIDAS = [
     { id: 0, sello: 'La mejor para empezar', por: ['Alcanza para ladrillo y hormigón en casa', 'Liviana y fácil de usar', 'La más barata de las tres'] },
@@ -36,32 +84,48 @@
     ['atornillar', 'Armar muebles y atornillar', 'Atornilladores', 'Uno de 12 V es liviano y sobra para muebles.', 'Atornillador de impacto de 18 V para tornillos largos y uso seguido.'],
     ['madera', 'Cortar madera', 'Sierras', 'Una caladora corta rectas y curvas en madera fina.', 'Circular de 185 mm para cortes rectos y rápidos en placas.'],
     ['metal', 'Cortar o pulir metal', 'Amoladoras', 'La de 115 mm es la más manejable para cortar y pulir.', 'La de 180 mm corta más profundo y aguanta trabajo pesado.'],
-    ['medir', 'Medir y nivelar', 'Medición', 'Un medidor láser mide un ambiente en segundos.', 'Nivel láser autonivelante para colocar y alinear rápido.'],
+    ['medir', 'Medir y nivelar', 'Láser y medidores', 'Un medidor láser mide un ambiente en segundos.', 'Nivel láser autonivelante para colocar y alinear rápido.'],
     ['aire', 'Inflar, pintar o soplar', 'Compresores', 'Uno de 25 L alcanza para inflar y pintar chico.', '50 L o más para herramientas neumáticas.'],
     ['lavar', 'Lavar auto, patio o vereda', 'Hidrolavadoras', 'Entre 1400 y 1600 W alcanza para auto, patio y vereda.', 'Buscá más bar y motor de inducción para uso diario.'],
-    ['todo', 'Un poco de todo en casa', 'Kits', 'Un juego de más de 100 piezas resuelve casi todo.', 'Sumá una caja organizadora para tenerlo a mano.']
+    ['pasto', 'Cortar el pasto', 'Cortadoras de césped', 'Una eléctrica de 1200 a 1600 W alcanza para un patio chico o mediano.', 'A nafta, de 4 tiempos y 46 cm o más, para terrenos grandes.'],
+    ['soldar', 'Soldar', 'Soldadoras', 'Una inverter de 130 a 160 A alcanza para arreglos en casa.', 'Inverter de 200 A o más para uso seguido.'],
+    ['luz', 'Tener luz si se corta', 'Generadores', 'Uno de 1000 a 2500 W mueve heladera, luces y celulares.', 'Más de 3000 W para herramientas de obra.'],
+    ['todo', 'Un poco de todo en casa', 'Juegos y kits', 'Un juego de más de 100 piezas resuelve casi todo.', 'Sumá una caja organizadora para tenerlo a mano.']
   ];
 
   // Fotos de muestra (licencia CC0, rawpixel). Se reemplazan por las de cada publicación.
-  var FOTOS = {"Taladros": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJiYXR0ZXJ5X2NvbnN0cnVjdGlvbl9jb3JkbGVzc19kcmlsbC1pbWFnZS1reWJlYzRjMS5qcGc.jpg", "Atornilladores": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2sxODEzLWltYWdlLWt3dnhhMmd6LmpwZw.jpg", "Amoladoras": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvYTAxMC1tYXJrdXNzLTEzMTcuanBn.jpg", "Sierras": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMTQ1NC1pbWFnZS1rd3Z4NWxray5qcGc.jpg", "Medición": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjcwOS0wNS12LmpwZw.jpg", "Kits": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4Njg5NjYtaW1hZ2Uta3d2eGNjYzkuanBn.jpg"};
+  var FOTOS = {"Taladros": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJiYXR0ZXJ5X2NvbnN0cnVjdGlvbl9jb3JkbGVzc19kcmlsbC1pbWFnZS1reWJlYzRjMS5qcGc.jpg", "Atornilladores": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2sxODEzLWltYWdlLWt3dnhhMmd6LmpwZw.jpg", "Amoladoras": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvYTAxMC1tYXJrdXNzLTEzMTcuanBn.jpg", "Sierras": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMTQ1NC1pbWFnZS1rd3Z4NWxray5qcGc.jpg", "Láser y medidores": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjcwOS0wNS12LmpwZw.jpg", "Juegos y kits": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4Njg5NjYtaW1hZ2Uta3d2eGNjYzkuanBn.jpg"};
   // Íconos de categoría (para las que no tienen foto)
   var ICO = {
-    'Compresores': '<svg viewBox="0 0 48 48"><rect x="8" y="16" width="26" height="20" rx="10"/><path d="M34 26h6M40 20v12M14 36v4M28 36v4M18 16v-5h8v5"/></svg>',
-    'Hidrolavadoras': '<svg viewBox="0 0 48 48"><path d="M8 30h16l4-6h6M34 24l8-4M34 24l8 0M34 24l8 4"/><rect x="8" y="26" width="16" height="12" rx="3"/><circle cx="12" cy="40" r="2"/><circle cx="20" cy="40" r="2"/></svg>'
+    rayo: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    llave: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
+    hoja: '<path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16zM5 21l8-8"/>',
+    ladrillo: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"/>',
+    regla: '<path d="M3 16L16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/>',
+    viento: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
+    llama: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3"/>',
+    enchufe: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+    tuerca: '<path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3.5"/>',
+    rodillo: '<rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h3v5h-9v3M11 14h2v7h-2z"/>',
+    escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    caja: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V5h8v3M3 13h18"/>',
+    disco: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>'
   };
+  var DEP_ICO = {}; DEPTOS.forEach(function (d) { DEP_ICO[d[0]] = d[2]; });
+  var icono = function (k) { return '<svg viewBox="0 0 24 24">' + (ICO[k] || ICO.tuerca) + '</svg>'; };
 
   var $ = function (id) { return document.getElementById(id); };
   var plata = function (n) { return '$' + n.toLocaleString('es-AR'); };
   var off = function (p) { return p.antes ? Math.round((1 - p.precio / p.antes) * 100) : 0; };
   var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var porId = function (id) { return P[id]; };
-  var filtroCat = null, texto = '', rango = '', comp = [];
+  var filtroDep = null, filtroCat = null, texto = '', rango = '', comp = [];
 
   $('anio').textContent = new Date().getFullYear();
 
   function img(cat) {
     var u = FOTOS[cat];
-    return u ? '<img loading="lazy" src="' + u + '" alt="">' : '<span class="sin-foto">' + (ICO[cat] || '') + '</span>';
+    return u ? '<img loading="lazy" src="' + u + '" alt="">' : '<span class="sin-foto">' + icono(DEP_ICO[SUB2DEP[cat] || cat]) + '</span>';
   }
   function precioHtml(n) {
     var s = n.toLocaleString('es-AR');
@@ -84,14 +148,26 @@
   }
 
   // CATEGORÍAS en burbujas
-  $('cats').innerHTML = '<button class="burb on" data-cat=""><span class="burb-c burb-todo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Todo</button>' +
-    CATS.map(function (c) { return '<button class="burb" data-cat="' + c + '"><span class="burb-c">' + img(c) + '</span>' + c + '</button>'; }).join('');
+  $('cats').innerHTML = '<button class="burb on" data-dep=""><span class="burb-c burb-todo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Todo</button>' +
+    DEPTOS.map(function (d) {
+      var conFoto = { 'Eléctricas': 'Taladros', 'Manuales': 'Juegos y kits', 'Medición': 'Láser y medidores' }[d[0]];
+      return '<button class="burb" data-dep="' + d[0] + '"><span class="burb-c">' + (conFoto ? img(conFoto) : '<span class="sin-foto">' + icono(d[2]) + '</span>') + '</span>' + d[0] + '</button>';
+    }).join('');
+  function subsHtml() {
+    var d = DEPTOS.filter(function (x) { return x[0] === filtroDep; })[0];
+    if (!d) { $('subs').hidden = true; return; }
+    $('subs').hidden = false;
+    $('subs').innerHTML = '<button data-cat=""' + (!filtroCat ? ' class="on"' : '') + '>Todo ' + d[0] + '</button>' + d[3].map(function (c) {
+      var n = P.filter(function (p) { return p.cat === c; }).length;
+      return '<button data-cat="' + c + '"' + (filtroCat === c ? ' class="on"' : '') + '>' + c + (n ? ' <small>' + n + '</small>' : '') + '</button>';
+    }).join('');
+  }
 
   // BANNERS
-  var conOff = P.filter(function (p) { return p.antes; }).sort(function (a, b) { return off(b) - off(a); });
+  var conOff = P.filter(function (p) { return p.antes; }).sort(function (a, b) { return off(b) - off(a); }).slice(0, 14);
   $('maxOff').textContent = off(conOff[0]);
   $('banImg1').innerHTML = img(conOff[0].cat);
-  $('banImg2').innerHTML = img('Medición');
+  $('banImg2').innerHTML = img('Láser y medidores');
   $('banImg3').innerHTML = img('Taladros');
 
   // Carrusel automático de banners (solo cuando hay scroll horizontal: celular)
@@ -177,7 +253,7 @@
   }
   function render() {
     var lista = P.filter(function (p) {
-      return (!filtroCat || p.cat === filtroCat) && enRango(p) && (!texto || norm(p.titulo + ' ' + p.cat + ' ' + p.marca).indexOf(texto) >= 0);
+      return (!filtroDep || p.dep === filtroDep) && (!filtroCat || p.cat === filtroCat) && enRango(p) && (!texto || norm(p.titulo + ' ' + p.cat + ' ' + p.dep + ' ' + p.marca).indexOf(texto) >= 0);
     });
     var o = $('orden').value;
     lista = lista.slice().sort(function (a, b) {
@@ -186,8 +262,8 @@
       if (o === 'desc_off') return off(b) - off(a);
       return a.id - b.id;
     });
-    $('grilla').innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="nada">No encontramos eso todavía. Probá con otra palabra o filtro.</p>';
-    $('tit').textContent = texto ? 'Resultados para "' + $('q').value + '"' : (filtroCat || 'Para vos');
+    $('grilla').innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="nada">' + (filtroCat ? 'Todavía no cargamos productos de ' + filtroCat + '. Muy pronto.' : 'No encontramos eso todavía. Probá con otra palabra o filtro.') + '</p>';
+    $('tit').textContent = texto ? 'Resultados para "' + $('q').value + '"' : (filtroCat || (filtroDep ? DEPTOS.filter(function (x) { return x[0] === filtroDep; })[0][1] : 'Para vos'));
   }
 
   // COMPARAR
@@ -215,12 +291,16 @@
     var t = e.target;
     if (t.closest('[data-abrir-asis]')) { e.preventDefault(); asisPaso1(); hoja.showModal(); return; }
     if (t.closest('[data-cerrar]')) { t.closest('dialog').close(); return; }
-    var b = t.closest('[data-cat]');
-    if (b) {
-      e.preventDefault(); filtroCat = b.dataset.cat || null; texto = ''; $('q').value = '';
-      document.querySelectorAll('#cats .burb').forEach(function (x) { x.classList.toggle('on', (x.dataset.cat || null) === filtroCat); });
+    var dp = t.closest('[data-dep]'), b = t.closest('[data-cat]');
+    if (dp || b) {
+      e.preventDefault(); texto = ''; $('q').value = '';
+      if (dp) { filtroDep = dp.dataset.dep || null; filtroCat = null; }
+      else { filtroCat = b.dataset.cat || null; if (filtroCat) filtroDep = SUB2DEP[filtroCat]; }
+      document.querySelectorAll('#cats .burb').forEach(function (x) { x.classList.toggle('on', (x.dataset.dep || null) === filtroDep); });
       if (hoja.open) hoja.close();
-      render(); $('todo').scrollIntoView({ behavior: 'smooth' }); return;
+      subsHtml(); render();
+      if (!t.closest('#subs')) $('todo').scrollIntoView({ behavior: 'smooth' });
+      return;
     }
     var r = t.closest('[data-rango]');
     if (r) {
