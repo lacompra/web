@@ -1,0 +1,27 @@
+.guia{max-width:780px;padding-top:18px;padding-bottom:20px}
+.miga{font-size:13px;color:var(--g);margin-bottom:12px}
+.miga a{color:var(--t);font-weight:600}
+.guia article{background:#fff;border-radius:22px;padding:28px;box-shadow:var(--sombra)}
+.guia-kicker{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--o2)}
+.guia h1{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:6px 0 10px}
+.bajada{font-size:17px;color:var(--g);margin-bottom:18px}
+.resumen{background:var(--t);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:8px}
+.resumen b{color:var(--o);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.resumen p{font-size:16px;font-weight:600;margin-top:4px}
+.guia h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:24px 0 8px}
+.guia ul{padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.55}
+.guia li::marker{color:var(--o)}
+.guia-cta{display:inline-block;margin-top:26px;background:var(--o);color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;transition:transform .15s,background .2s}
+.guia-cta:hover{background:var(--o2)}
+.guia-cta:active{transform:scale(.96)}
+.otras{margin-top:18px;background:#fff;border-radius:22px;padding:20px 24px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:8px}
+.otras h2{margin:0 0 4px;font-size:17px}
+.otras a{font-weight:700;color:var(--t);padding:10px 0;border-top:1px solid var(--l)}
+.otras a:hover{color:var(--o2)}
+.lista-guias{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.lista-guias a{border:1px solid var(--l);border-radius:16px;padding:16px;transition:transform .25s var(--resorte),border-color .2s}
+.lista-guias a:hover{transform:translateY(-3px);border-color:var(--o)}
+.lista-guias span{font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--o2)}
+.lista-guias b{display:block;font-size:17px;margin:4px 0}
+.lista-guias p{font-size:14px;color:var(--g)}
+@media (max-width:760px){.guia article{padding:20px 16px}.lista-guias{grid-template-columns:1fr}body{padding-bottom:0}}

@@ -329,5 +329,10 @@
   $('busca').addEventListener('submit', function (e) { e.preventDefault(); texto = norm($('q').value.trim()); render(); $('todo').scrollIntoView({ behavior: 'smooth' }); });
   $('orden').addEventListener('change', render);
 
+  // Enlace desde las guías: ?sub=Subcategoría o ?rubro=Departamento
+  var qs = new URLSearchParams(location.search), qSub = qs.get('sub'), qDep = qs.get('rubro');
+  if (qSub && SUB2DEP[qSub]) { filtroCat = qSub; filtroDep = SUB2DEP[qSub]; }
+  else if (qDep && DEPTOS.some(function (d) { return d[0] === qDep; })) filtroDep = qDep;
+  if (filtroDep) { document.querySelectorAll('#cats .burb').forEach(function (x) { x.classList.toggle('on', (x.dataset.dep || null) === filtroDep); }); subsHtml(); }
   render(); actualizarComp();
 })();
