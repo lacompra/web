@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lacompra — Herramientas al mejor precio</title>
-<meta name="description" content="Herramientas elegidas y ordenadas por precio, actualizadas varias veces por día.">
+<title>lacompra — La herramienta justa, al mejor precio</title>
+<meta name="description" content="Te ayudamos a elegir la herramienta justa y te mostramos dónde está al mejor precio.">
+<link rel="canonical" href="https://lacompra.com.ar/">
 <meta name="theme-color" content="#141414">
 <link rel="icon" type="image/svg+xml" href="assets/marca/lacompra_favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/marca/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tienda.css">
 </head>
 <body>
-<div class="aviso-demo">Vista de ejemplo: los productos y precios de abajo son de muestra. Los reales se cargan solos cuando esté la conexión.</div>
 
 <header class="cab">
   <div class="cont cab-fila">
@@ -24,49 +24,98 @@
       <input id="q" type="search" placeholder="Buscar herramientas, marcas y más…" aria-label="Buscar">
       <button aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </form>
-    <div class="cab-act"><span class="act-dot"></span>Precios actualizados cada 6 h</div>
+    <a href="#elegir" class="cab-cta">¿Cuál me conviene?</a>
   </div>
   <nav class="cont cats" id="cats"></nav>
 </header>
 
 <main>
+  <!-- HERO -->
   <section class="cont hero">
     <div class="hero-main">
-      <span class="pill">Esta semana</span>
-      <h1>Herramientas<br>al mejor precio<span class="punto">.</span></h1>
-      <p>Comparamos por vos. Elegís acá y comprás seguro en el sitio del vendedor.</p>
-      <div class="hero-btns"><a href="#ofertas" class="btn">Ver ofertas</a><a href="#todo" class="btn btn-borde">Ver todo</a></div>
+      <div class="hero-txt">
+        <span class="pill">Para casa y para obra</span>
+        <h1>La herramienta justa,<br><span class="sub">al mejor precio<span class="punto">.</span></span></h1>
+        <p>Te ayudamos a elegir y te mostramos dónde está más barata. Comprás seguro en el sitio del vendedor.</p>
+        <div class="hero-btns"><a href="#elegir" class="btn">Ayudame a elegir</a><a href="#ofertas" class="btn btn-borde">Ver ofertas</a></div>
+      </div>
+      <div class="hero-prod" id="heroProd"></div>
     </div>
-    <a class="hero-lado h1" href="#todo" data-cat="Taladros"><b>Taladros</b><span>Percutores e inalámbricos</span><i>→</i></a>
-    <a class="hero-lado h2" href="#todo" data-cat="Amoladoras"><b>Amoladoras</b><span>115 y 180 mm</span><i>→</i></a>
   </section>
 
-  <section class="cont fila-sec" id="ofertas">
-    <div class="sec-tit"><h2>Con descuento hoy</h2><a href="#todo">Ver todas</a></div>
+  <!-- CATEGORÍAS -->
+  <section class="cont fila-sec revela">
+    <div class="sec-tit"><h2>Explorá por categoría</h2></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- ELEGIDAS -->
+  <section class="cont fila-sec revela" id="elegidas">
+    <div class="sec-tit"><div><span class="kicker">Elegidas por lacompra</span><h2>Taladros: nuestras 3 recomendadas</h2></div></div>
+    <div class="elegidas" id="elegidasGrid"></div>
+  </section>
+
+  <!-- ASISTENTE -->
+  <section class="cont fila-sec revela" id="elegir">
+    <div class="asis">
+      <div class="asis-izq">
+        <span class="kicker kicker-o">En 2 preguntas</span>
+        <h2>¿Qué herramienta necesitás?</h2>
+        <p>Decinos qué querés hacer y te mostramos la que conviene, sin vueltas.</p>
+        <div class="pasos"><span class="paso on" id="p1">1. Qué vas a hacer</span><span class="paso" id="p2">2. Cada cuánto</span></div>
+      </div>
+      <div class="asis-der" id="asis"></div>
+    </div>
+  </section>
+
+  <!-- OFERTAS -->
+  <section class="cont fila-sec revela" id="ofertas">
+    <div class="sec-tit"><div><span class="kicker">Con descuento hoy</span><h2>Las rebajas más grandes</h2></div>
+      <div class="flechas"><button aria-label="Anterior" data-mov="-1">←</button><button aria-label="Siguiente" data-mov="1">→</button></div>
+    </div>
     <div class="carril" id="carril"></div>
   </section>
 
-  <section class="cont fila-sec" id="todo">
+  <!-- TODO -->
+  <section class="cont fila-sec revela" id="todo">
     <div class="sec-tit">
       <h2 id="tit">Todas las herramientas</h2>
       <label class="orden">Ordenar
         <select id="orden"><option value="rel">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="desc_off">Mayor descuento</option></select>
       </label>
     </div>
+    <p class="ayuda">Marcá <b>Comparar</b> en hasta 3 productos para verlos lado a lado.</p>
     <div class="grilla" id="grilla"></div>
   </section>
 
-  <section class="cont confianza">
-    <div><b>Precios al día</b><span>Se actualizan solos cada 6 horas.</span></div>
+  <!-- GUÍAS -->
+  <section class="cont fila-sec revela">
+    <div class="sec-tit"><div><span class="kicker">Antes de comprar</span><h2>Guías rápidas</h2></div></div>
+    <div class="guias">
+      <details><summary>¿Taladro con cable o inalámbrico?</summary><p>Con cable: más potencia por menos plata y nunca se queda sin batería; ideal si siempre tenés un enchufe cerca. Inalámbrico: te movés sin cable por la obra o el techo, pero fijate que incluya batería y cargador, porque muchos se venden sin.</p></details>
+      <details><summary>¿Qué amoladora me conviene, 115 o 180 mm?</summary><p>La de 115 mm es más liviana y manejable: sirve para cortar caños, perfiles y pulir. La de 180 mm corta más profundo y aguanta trabajo pesado, pero cansa más. Para casa, casi siempre alcanza la de 115.</p></details>
+      <details><summary>¿Cómo leo los datos de un compresor?</summary><p>Litros: cuánto aire guarda (más litros, más tiempo de uso seguido). HP: qué tan rápido lo carga. Para inflar y pintar chico alcanza uno chico; para herramientas neumáticas buscá 50 litros o más.</p></details>
+      <details><summary>¿Qué mirar en una hidrolavadora?</summary><p>Los bar dicen la fuerza del chorro y los watts la potencia del motor. Para auto, patio y vereda alcanza entre 1400 y 1600 W; si la vas a usar todos los días, buscá motor de inducción.</p></details>
+    </div>
+  </section>
+
+  <section class="cont confianza revela">
+    <div><b>Te ayudamos a elegir</b><span>Guías y comparador, sin vueltas.</span></div>
     <div><b>Compra protegida</b><span>Pagás y recibís en el sitio del vendedor.</span></div>
     <div><b>Sin letra chica</b><span>Si un producto deja de estar, lo sacamos.</span></div>
   </section>
 </main>
 
+<!-- BARRA COMPARAR -->
+<div class="barra-comp" id="barraComp" hidden>
+  <div class="cont barra-fila"><span id="compTxt"></span><div><button class="btn-chico borde" id="compLimpiar">Limpiar</button><button class="btn-chico" id="compVer">Comparar</button></div></div>
+</div>
+<dialog class="modal" id="modalComp"><div class="modal-cab"><h3>Comparación</h3><button id="compCerrar" aria-label="Cerrar">✕</button></div><div class="modal-cuerpo" id="compTabla"></div></dialog>
+
 <footer class="pie">
   <div class="cont">
     <img src="assets/marca/lacompra_sobre_negro.svg" alt="lacompra" width="120" height="36">
-    <p>lacompra no vende productos: te muestra opciones y te lleva a la publicación del vendedor, donde comprás. Algunos enlaces son de afiliado: si comprás, podemos recibir una comisión y a vos no te cuesta más.</p>
+    <p>lacompra no vende productos: te ayuda a elegir y te lleva a la publicación del vendedor, donde comprás. Algunos enlaces son de afiliado: si comprás, podemos recibir una comisión y a vos no te cuesta más.</p>
     <p>lacompra no pertenece a Mercado Libre ni está asociada, recomendada ni avalada por Mercado Libre. Precios y stock se actualizan cada 6 horas y pueden cambiar en la publicación.</p>
     <p class="copy">© <span id="anio"></span> lacompra · Argentina</p>
   </div>
