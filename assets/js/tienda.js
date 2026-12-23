@@ -75,9 +75,9 @@
 
   // Elegidas reales (23/12/2026): links de afiliado tal cual los da Mercado Libre, etiqueta lacompraweb
   var ELEGIDAS = [
-    { cat: 'Taladros', titulo: 'Set Black+Decker: taladro inalámbrico 20 V + amoladora 115 mm', sello: 'La más económica', precio: 96990, url: 'https://meli.la/1EnNGsz', por: ['Marca conocida', 'El taladro anda sin cable', 'El precio más bajo de los tres'] },
-    { cat: 'Taladros', titulo: 'Combo Lusqtoff: taladro percutor 710 W + amoladora 115 mm 720 W', sello: 'Nuestra elección', precio: 124751, url: 'https://meli.la/1S1VAvg', por: ['La mejor calificada: 4,9 de 5', 'Percutor para ladrillo y hormigón', 'Para arreglos fuertes y obra'] },
-    { cat: 'Taladros', titulo: 'Combo Daewoo: taladro percutor 13 mm + amoladora 115 mm 750 W', sello: 'Más potencia por menos', precio: 119999, url: 'https://meli.la/18QvTT1', por: ['La amoladora más potente del grupo', 'Sale menos que el Lusqtoff', '4,8 de 5 en opiniones'] }
+    { cat: 'Taladros', titulo: 'Set Black+Decker: taladro inalámbrico 20 V + amoladora 115 mm', sello: 'La más económica', precio: 96990, url: 'https://meli.la/1EnNGsz', foto: 'assets/prod/blackdecker.jpg', por: ['Marca conocida', 'El taladro anda sin cable', 'El precio más bajo de los tres'] },
+    { cat: 'Taladros', titulo: 'Combo Lusqtoff: taladro percutor 710 W + amoladora 115 mm 720 W', sello: 'Nuestra elección', precio: 124751, url: 'https://meli.la/1S1VAvg', foto: 'assets/prod/lusqtoff.jpg', por: ['La mejor calificada: 4,9 de 5', 'Percutor para ladrillo y hormigón', 'Para arreglos fuertes y obra'] },
+    { cat: 'Taladros', titulo: 'Combo Daewoo: taladro percutor 13 mm + amoladora 115 mm 750 W', sello: 'Más potencia por menos', precio: 119999, url: 'https://meli.la/18QvTT1', foto: 'assets/prod/daewoo.jpg', por: ['La amoladora más potente del grupo', 'Sale menos que el Lusqtoff', '4,8 de 5 en opiniones'] }
   ];
 
   var TAREAS = [
@@ -205,7 +205,7 @@
   $('elegidasGrid').innerHTML = ELEGIDAS.map(function (e, i) {
     return '<article class="eleg' + (i === 1 ? ' eleg-top' : '') + '">' +
       '<span class="eleg-num">' + (i + 1) + '</span>' +
-      '<div class="eleg-foto">' + img(e.cat) + '</div>' +
+      '<div class="eleg-foto" style="background:#fff">' + (e.foto ? '<img src="' + e.foto + '" alt="' + e.titulo + '" loading="lazy" style="width:100%;height:100%;object-fit:contain">' : img(e.cat)) + '</div>' +
       '<div class="eleg-txt"><span class="eleg-sello">' + e.sello + '</span>' +
       '<h3>' + e.titulo + '</h3>' +
       '<ul>' + e.por.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
