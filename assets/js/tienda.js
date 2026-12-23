@@ -77,7 +77,8 @@
   var ELEGIDAS = [
     { cat: 'Taladros', titulo: 'Set Black+Decker: taladro inalámbrico 20 V + amoladora 115 mm', sello: 'La más económica', precio: 96990, url: 'https://meli.la/1EnNGsz', foto: 'assets/prod/blackdecker.jpg', por: ['Marca conocida', 'El taladro anda sin cable', 'El precio más bajo de los tres'] },
     { cat: 'Taladros', titulo: 'Combo Lusqtoff: taladro percutor 710 W + amoladora 115 mm 720 W', sello: 'Nuestra elección', precio: 124751, url: 'https://meli.la/1S1VAvg', foto: 'assets/prod/lusqtoff.jpg', por: ['La mejor calificada: 4,9 de 5', 'Percutor para ladrillo y hormigón', 'Para arreglos fuertes y obra'] },
-    { cat: 'Taladros', titulo: 'Combo Daewoo: taladro percutor 13 mm + amoladora 115 mm 750 W', sello: 'Más potencia por menos', precio: 119999, url: 'https://meli.la/18QvTT1', foto: 'assets/prod/daewoo.jpg', por: ['La amoladora más potente del grupo', 'Sale menos que el Lusqtoff', '4,8 de 5 en opiniones'] }
+    { cat: 'Taladros', titulo: 'Combo Daewoo: taladro percutor 13 mm + amoladora 115 mm 750 W', sello: 'Más potencia por menos', precio: 119999, url: 'https://meli.la/18QvTT1', foto: 'assets/prod/daewoo.jpg', por: ['La amoladora más potente del grupo', 'Sale menos que el Lusqtoff', '4,8 de 5 en opiniones'] },
+    { cat: 'Taladros', titulo: 'Set Total 166 piezas: taladro percutor inalámbrico 20 V + herramientas manuales y maletín', sello: 'El kit completo', precio: 0, url: 'https://meli.la/1CR6g24', foto: 'assets/prod/total-set166.jpg', por: ['Taladro percutor sin carbones, batería 2 Ah y cargador', 'Llaves, pinzas, destornilladores y puntas', 'Todo ordenado en un maletín'] }
   ];
 
   var TAREAS = [
@@ -209,9 +210,9 @@
       '<div class="eleg-txt"><span class="eleg-sello">' + e.sello + '</span>' +
       '<h3>' + e.titulo + '</h3>' +
       '<ul>' + e.por.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<div class="eleg-pie"><div class="precio">' + precioHtml(e.precio) + '</div>' +
-      '<a class="comprar" href="' + e.url + '" target="_blank" rel="sponsored nofollow noopener">Ver en Mercado Libre</a></div>' +
-      '<small style="display:block;margin-top:8px;color:#6B6B76;font-size:12px">Precio visto el 23/12. Enlace de afiliado.</small></div>' +
+      '<div class="eleg-pie"><div class="precio">' + (e.precio ? precioHtml(e.precio) : '<span style="font-size:14px;font-weight:700;color:#6B6B76">Ver precio en la publicación</span>') + '</div>' +
+      '<a class="comprar" href="' + e.url + '" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a></div>' +
+      '<small style="display:block;margin-top:8px;color:#6B6B76;font-size:12px">' + (e.precio ? 'Precio visto el 23/12. ' : '') + 'Enlace de afiliado.</small></div>' +
     '</article>';
   }).join('');
 

@@ -275,3 +275,4 @@ a{color:inherit;text-decoration:none}
 @media (min-width:761px){.burbujas{gap:2px}.burb{width:84px}.burb-c{width:60px;height:60px}}
 
 .eleg-top .eleg-sello{background:var(--o)}
+@media (min-width:761px){.elegidas{grid-template-columns:repeat(4,1fr)}.elegidas .eleg-txt h3{font-size:15px}}
