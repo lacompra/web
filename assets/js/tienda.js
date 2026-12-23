@@ -73,10 +73,11 @@
     ['Set de destornilladores 6 piezas', 'Destornilladores', 12999, 0, 'Marca F', 'casa', sp('—', '—', '0,5 kg', 'Planos y Phillips')]
   ].map(function (x, i) { return { id: i, titulo: x[0], cat: x[1], dep: SUB2DEP[x[1]], precio: x[2], antes: x[3], marca: x[4], uso: x[5], spec: x[6] }; });
 
+  // Elegidas reales (23/12/2026): links de afiliado tal cual los da Mercado Libre, etiqueta lacompraweb
   var ELEGIDAS = [
-    { id: 0, sello: 'La mejor para empezar', por: ['Alcanza para ladrillo y hormigón en casa', 'Liviana y fácil de usar', 'La más barata de las tres'] },
-    { id: 2, sello: 'La mejor calidad-precio', por: ['Más potencia por poca diferencia', 'Viene con maletín y mechas', 'Aguanta uso seguido'] },
-    { id: 1, sello: 'Para usar todos los días', por: ['Sin cable: te movés por toda la obra', 'Dos baterías, no parás nunca', 'Ideal para trabajo en altura'] }
+    { cat: 'Taladros', titulo: 'Set Black+Decker: taladro inalámbrico 20 V + amoladora 115 mm', sello: 'La más económica', precio: 96990, url: 'https://meli.la/1EnNGsz', por: ['Marca conocida', 'El taladro anda sin cable', 'El precio más bajo de los tres'] },
+    { cat: 'Taladros', titulo: 'Combo Lusqtoff: taladro percutor 710 W + amoladora 115 mm 720 W', sello: 'Nuestra elección', precio: 124751, url: 'https://meli.la/1S1VAvg', por: ['La mejor calificada: 4,9 de 5', 'Percutor para ladrillo y hormigón', 'Para arreglos fuertes y obra'] },
+    { cat: 'Taladros', titulo: 'Combo Daewoo: taladro percutor 13 mm + amoladora 115 mm 750 W', sello: 'Más potencia por menos', precio: 119999, url: 'https://meli.la/18QvTT1', por: ['La amoladora más potente del grupo', 'Sale menos que el Lusqtoff', '4,8 de 5 en opiniones'] }
   ];
 
   var TAREAS = [
@@ -202,15 +203,15 @@
 
   // ELEGIDAS
   $('elegidasGrid').innerHTML = ELEGIDAS.map(function (e, i) {
-    var p = porId(e.id);
     return '<article class="eleg' + (i === 1 ? ' eleg-top' : '') + '">' +
       '<span class="eleg-num">' + (i + 1) + '</span>' +
-      '<div class="eleg-foto">' + img(p.cat) + '<span class="demo">Ejemplo</span></div>' +
+      '<div class="eleg-foto">' + img(e.cat) + '</div>' +
       '<div class="eleg-txt"><span class="eleg-sello">' + e.sello + '</span>' +
-      '<h3>' + p.titulo + '</h3>' +
+      '<h3>' + e.titulo + '</h3>' +
       '<ul>' + e.por.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<div class="eleg-pie"><div class="precio">' + precioHtml(p.precio) + (off(p) ? '<span class="off">-' + off(p) + '%</span>' : '') + '</div>' +
-      '<a class="comprar" href="#" onclick="return false">Ver oferta</a></div></div>' +
+      '<div class="eleg-pie"><div class="precio">' + precioHtml(e.precio) + '</div>' +
+      '<a class="comprar" href="' + e.url + '" target="_blank" rel="sponsored nofollow noopener">Ver en Mercado Libre</a></div>' +
+      '<small style="display:block;margin-top:8px;color:#6B6B76;font-size:12px">Precio visto el 23/12. Enlace de afiliado.</small></div>' +
     '</article>';
   }).join('');
 
